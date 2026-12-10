@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projeto Escola Sustentável | Colégio Estadual Sara Violeta de Mello Kertész</title>
+  <meta name="description" content="Sistema de monitoramento hídrico com sensores de vazamento e alertas em tempo real para reduzir o desperdício de água na escola.">
+
+  <!-- CDN: fonte simples e ícones -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    /* ===== VARIÁVEIS: regra 60 / 30 / 10 ===== */
+    :root {
+      /* 60% — base clara (fundo) */
+      --c-base: #F3F9F7;
+      --c-base-alt: #E3F0EC;
+
+      /* 30% — azul água (blocos, títulos, rodapé) */
+      --c-secondary: #0B5D75;
+      --c-secondary-dark: #073F51;
+
+      /* 10% — verde folha (destaques e botões) */
+      --c-accent: #6CC04A;
+      --c-accent-dark: #4E9B31;
+
+      --c-text: #0F2A33;
+      --c-text-soft: #4A6670;
+      --c-white: #FFFFFF;
+
+      --font: 'Poppins', Arial, sans-serif;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(7, 63, 81, .12);
+      --max: 1080px;
+    }
+
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--c-base);
+      color: var(--c-text);
+      line-height: 1.6;
+    }
+    img, svg { max-width: 100%; }
+    a { color: inherit; }
+
+    .container { width: min(100% - 2rem, var(--max)); margin-inline: auto; }
+    section { padding: 4rem 0; }
+    .section--alt { background: var(--c-base-alt); }
+
+    h1, h2, h3 { line-height: 1.2; color: var(--c-secondary); }
+    h2 { font-size: clamp(1.6rem, 4vw, 2.1rem); margin-bottom: 1rem; }
+    h3 { font-size: 1.1rem; margin-bottom: .4rem; }
+    p + p { margin-top: .9rem; }
+    .lead { color: var(--c-text-soft); max-width: 62ch; }
+    .tag {
+      display: inline-block; font-size: .75rem; font-weight: 600;
+      letter-spacing: .08em; text-transform: uppercase;
+      color: var(--c-accent-dark); margin-bottom: .5rem;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      position: sticky; top: 0; z-index: 10;
+      background: var(--c-secondary); color: var(--c-white);
+    }
+    .header__inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .header__brand { display: flex; align-items: center; gap: .5rem; font-weight: 700; text-decoration: none; }
+    .header__brand i { color: var(--c-accent); }
+    .nav { display: flex; gap: 1.2rem; }
+    .nav a { text-decoration: none; font-size: .9rem; opacity: .9; }
+    .nav a:hover, .nav a:focus-visible { color: var(--c-accent); opacity: 1; }
+    @media (max-width: 720px) { .nav { display: none; } }
+
+    /* ===== HERO ===== */
+    .hero { background: var(--c-secondary); color: var(--c-white); padding: 5rem 0 6rem; }
+    .hero h1 { color: var(--c-white); font-size: clamp(2rem, 6vw, 3.2rem); margin-bottom: 1rem; }
+    .hero h1 span { color: var(--c-accent); }
+    .hero p { max-width: 56ch; opacity: .92; margin-bottom: 1.8rem; }
+    .hero .tag { color: var(--c-accent); }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .85rem 1.5rem; border-radius: 999px; border: 0;
+      background: var(--c-accent); color: var(--c-secondary-dark);
+      font: 600 1rem var(--font); text-decoration: none; cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+    .btn:hover { background: var(--c-accent-dark); color: var(--c-white); transform: translateY(-2px); }
+    .btn:focus-visible { outline: 3px solid var(--c-white); outline-offset: 3px; }
+
+    /* ===== CARDS ===== */
+    .grid { display: grid; gap: 1.2rem; margin-top: 2rem; }
+    .grid--3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .card {
+      background: var(--c-white); border-radius: var(--radius);
+      padding: 1.5rem; box-shadow: var(--shadow);
+    }
+    .card__icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      display: grid; place-items: center; margin-bottom: 1rem;
+      background: var(--c-base-alt); color: var(--c-secondary);
+    }
+    .card p { color: var(--c-text-soft); font-size: .95rem; }
+
+    /* ===== DESTAQUE 30% ===== */
+    .stat {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem;
+      background: var(--c-secondary); color: var(--c-white);
+      border-radius: var(--radius); padding: 2rem; margin-top: 2rem;
+    }
+    .stat__number { font-size: clamp(3rem, 10vw, 4.5rem); font-weight: 700; color: var(--c-accent); line-height: 1; }
+    .stat p { flex: 1 1 260px; opacity: .95; }
+
+    /* ===== COMO FUNCIONA ===== */
+    .flow { list-style: none; display: grid; gap: 1rem; margin-top: 2rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .flow li {
+      background: var(--c-white); border-radius: var(--radius); padding: 1.3rem;
+      border-top: 4px solid var(--c-accent); box-shadow: var(--shadow);
+    }
+    .flow strong { display: block; color: var(--c-secondary); margin-bottom: .3rem; }
+    .flow span { color: var(--c-text-soft); font-size: .92rem; }
+
+    /* ===== METODOLOGIA ===== */
+    .steps { list-style: none; counter-reset: step; margin-top: 2rem; display: grid; gap: 1rem; }
+    .steps li {
+      counter-increment: step; display: flex; gap: 1rem; align-items: flex-start;
+      background: var(--c-white); padding: 1.2rem; border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+    .steps li::before {
+      content: counter(step); flex: none; width: 36px; height: 36px; border-radius: 50%;
+      display: grid; place-items: center; font-weight: 700;
+      background: var(--c-secondary); color: var(--c-white);
+    }
+
+    /* ===== SIMULADOR ===== */
+    .sim { background: var(--c-white); border-radius: var(--radius); padding: 1.8rem; box-shadow: var(--shadow); margin-top: 2rem; }
+    .sim label { display: block; font-weight: 600; margin-bottom: .6rem; }
+    .sim input[type="range"] { width: 100%; accent-color: var(--c-accent-dark); }
+    .sim__value { font-weight: 700; color: var(--c-secondary); }
+    .sim__result {
+      margin-top: 1.5rem; padding: 1.2rem; border-radius: 12px;
+      background: var(--c-base-alt); display: flex; flex-wrap: wrap; gap: 1.5rem;
+    }
+    .sim__result div { flex: 1 1 160px; }
+    .sim__result small { display: block; color: var(--c-text-soft); }
+    .sim__result strong { font-size: 1.6rem; color: var(--c-secondary); }
+    .sim__result .is-saving strong { color: var(--c-accent-dark); }
+    .note { font-size: .82rem; color: var(--c-text-soft); margin-top: 1rem; }
+
+    /* ===== REFERÊNCIAS ===== */
+    .refs { list-style: none; display: grid; gap: .8rem; margin-top: 1.2rem; font-size: .9rem; color: var(--c-text-soft); }
+    .refs a { color: var(--c-secondary); word-break: break-all; }
+
+    /* ===== FOOTER ===== */
+    .footer { background: var(--c-secondary-dark); color: var(--c-white); padding: 2.5rem 0; font-size: .92rem; }
+    .footer h3 { color: var(--c-accent); }
+    .footer__grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .footer p { opacity: .9; }
+
+    /* ===== ANIMAÇÃO DE ENTRADA ===== */
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .5s, transform .5s; }
+    .reveal.is-visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .btn { transition: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#inicio" class="header__brand"><i data-lucide="droplets"></i> Escola Sustentável</a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#introducao">Introdução</a>
+        <a href="#objetivo">Objetivo</a>
+        <a href="#metodologia">Metodologia</a>
+        <a href="#resultados">Resultados</a>
+        <a href="#referencias">Referências</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <span class="tag">Projeto Escola Sustentável</span>
+        <h1>Cada gota <span>conta</span>.</h1>
+        <p>Sensores de vazamento e alertas em tempo real ajudam a escola a reduzir o desperdício de água, com protagonismo dos estudantes.</p>
+        <a class="btn" href="#objetivo"><i data-lucide="arrow-down"></i> Conheça o projeto</a>
+      </div>
+    </section>
+
+    <!-- INTRODUÇÃO -->
+    <section id="introducao">
+      <div class="container reveal">
+        <span class="tag">Introdução</span>
+        <h2>Sustentabilidade na prática</h2>
+        <p class="lead">A gestão de impactos socioambientais busca equilibrar o desenvolvimento econômico e social com a conservação dos recursos naturais. A sustentabilidade exige mais do que teoria: pede participação ativa e protagonismo estudantil.</p>
+        <p class="lead">O projeto estimula os alunos a colocarem em prática o que aprendem em sala de aula na construção de uma sociedade ambientalmente mais justa.</p>
+
+        <div class="stat">
+          <span class="stat__number">até 30%</span>
+          <p>de economia estimada no consumo total de água, reduzindo o desperdício de milhares de litros por ano.</p>
+        </div>
+
+        <div class="grid grid--3">
+          <article class="card">
+            <div class="card__icon"><i data-lucide="waves"></i></div>
+            <h3>Menos risco de crise hídrica</h3>
+            <p>Reduz o risco de crises hídricas e de desabastecimento de água.</p>
+          </article>
+          <article class="card">
+            <div class="card__icon"><i data-lucide="zap"></i></div>
+            <h3>Economia de energia</h3>
+            <p>Menos água tratada e bombeada significa menos energia elétrica e produtos químicos.</p>
+          </article>
+          <article class="card">
+            <div class="card__icon"><i data-lucide="leaf"></i></div>
+            <h3>Proteção ambiental</h3>
+            <p>Ajuda a proteger rios, lagos e aquíferos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- OBJETIVO -->
+    <section id="objetivo" class="section--alt">
+      <div class="container reveal">
+        <span class="tag">Objetivo</span>
+        <h2>Monitorar a água da escola</h2>
+        <p class="lead">Construir e implementar um sistema de monitoramento hídrico com sensores de vazamento distribuídos em pontos estratégicos da escola, conectado a um aplicativo de celular que emite alertas em tempo real para os gestores.</p>
+
+        <ol class="flow">
+          <li><strong>1. Sensores</strong><span>Instalados em pontos estratégicos da escola.</span></li>
+          <li><strong>2. Detecção</strong><span>O sistema identifica o vazamento.</span></li>
+          <li><strong>3. Aplicativo</strong><span>Os dados chegam ao celular.</span></li>
+          <li><strong>4. Alerta</strong><span>Os gestores são avisados em tempo real.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- METODOLOGIA -->
+    <section id="metodologia">
+      <div class="container reveal">
+        <span class="tag">Metodologia</span>
+        <h2>Como o projeto é desenvolvido</h2>
+        <ol class="steps">
+          <li>Análise de referências bibliográficas.</li>
+          <li>Levantamento e coleta de dados.</li>
+          <li>Desenvolvimento do protótipo de baixo custo, com a definição dos parâmetros hidráulicos.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- RESULTADOS -->
+    <section id="resultados" class="section--alt">
+      <div class="container reveal">
+        <span class="tag">Resultados e discussões</span>
+        <h2>Simule a economia</h2>
+        <p class="lead">Mova o controle para ver o efeito da estimativa de até 30% de economia sobre um consumo mensal.</p>
+
+        <div class="sim">
+          <label for="consumo">Consumo mensal: <span class="sim__value" id="consumoValor"></span></label>
+          <input type="range" id="consumo" min="10000" max="500000" step="5000" value="100000">
+
+          <div class="sim__result" aria-live="polite">
+            <div class="is-saving"><small>Economia estimada por mês</small><strong id="economiaMes"></strong></div>
+            <div class="is-saving"><small>Economia estimada por ano</small><strong id="economiaAno"></strong></div>
+          </div>
+          <p class="note">Simulação educativa com base na estimativa máxima de 30% apresentada no projeto. Não representa medição real.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONCLUSÃO -->
+    <section id="conclusao">
+      <div class="container reveal">
+        <span class="tag">Conclusão / Considerações finais</span>
+        <h2>Protagonismo que faz diferença</h2>
+        <p class="lead">O projeto busca estratégias para amenizar o desperdício de recursos hídricos e, ao mesmo tempo, estimula o protagonismo estudantil na busca por soluções criativas no gerenciamento dos recursos naturais.</p>
+      </div>
+    </section>
+
+    <!-- REFERÊNCIAS -->
+    <section id="referencias" class="section--alt">
+      <div class="container reveal">
+        <span class="tag">Referências</span>
+        <h2>Fontes consultadas</h2>
+        <ul class="refs">
+          <li>BAHIA. Secretaria da Educação. <em>Edital de Concurso Público nº 11/2026</em>. Disponível em: <a href="https://www.ba.gov.br/educacao/" target="_blank" rel="noopener">https://www.ba.gov.br/educacao/</a>. Acesso em: 4 dez. 2026.</li>
+          <li>BRASIL. Departamento Nacional de Obras contra as Secas. <em>Consumo consciente de água é base para um futuro sustentável</em>. 2023. Disponível em: <a href="https://www.gov.br/dnocs/pt-br/assuntos/noticias/consumo-consciente-da-agua-e-base-para-um-futuro-sustentavel" target="_blank" rel="noopener">gov.br/dnocs</a>. Acesso em: 4 dez. 2026.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <h3>Equipe</h3>
+        <p>Jonathan Pereira Santos, Lorrane Figueiredo Farias e Maicon Santos</p>
+        <p>Orientadora: Prof.ª Bárbara Santos</p>
+      </div>
+      <div>
+        <h3>Instituição</h3>
+        <p>Colégio Estadual Sara Violeta de Mello Kertész</p>
+        <p>NTE 26 · Salvador – Bahia</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    'use strict';
+
+    // Ícones (Lucide via CDN)
+    lucide.createIcons();
+
+    // --- Simulador de economia ---
+    const ECONOMIA_MAXIMA = 0.30; // estimativa do projeto
+    const fmtLitros = (n) => `${Math.round(n).toLocaleString('pt-BR')} L`;
+
+    const slider = document.getElementById('consumo');
+    const elConsumo = document.getElementById('consumoValor');
+    const elMes = document.getElementById('economiaMes');
+    const elAno = document.getElementById('economiaAno');
+
+    const atualizar = () => {
+      const consumo = Number(slider.value);
+      const mes = consumo * ECONOMIA_MAXIMA;
+      elConsumo.textContent = fmtLitros(consumo);
+      elMes.textContent = fmtLitros(mes);
+      elAno.textContent = fmtLitros(mes * 12);
+    };
+    slider.addEventListener('input', atualizar);
+    atualizar();
+
+    // --- Animação de entrada ao rolar ---
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
