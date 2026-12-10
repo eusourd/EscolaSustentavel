@@ -15,296 +15,361 @@
   <style>
     /* ===== VARIÁVEIS: regra 60 / 30 / 10 ===== */
     :root {
-      /* 60% — base clara (fundo) */
       --c-base: #F3F9F7;
       --c-base-alt: #E3F0EC;
-
-      /* 30% — azul água (blocos, títulos, rodapé) */
       --c-secondary: #0B5D75;
       --c-secondary-dark: #073F51;
-
-      /* 10% — verde folha (destaques e botões) */
       --c-accent: #6CC04A;
       --c-accent-dark: #4E9B31;
-
       --c-text: #0F2A33;
       --c-text-soft: #4A6670;
       --c-white: #FFFFFF;
-
-      --font: 'Poppins', Arial, sans-serif;
+      --font: Arial, sans-serif;
       --radius: 14px;
       --shadow: 0 6px 20px rgba(7, 63, 81, .12);
       --max: 1080px;
     }
-
-    /* ===== RESET ===== */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: var(--font);
-      background: var(--c-base);
-      color: var(--c-text);
-      line-height: 1.6;
-    }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body { font-family: var(--font); background: var(--c-base); color: var(--c-text); line-height: 1.6; }
     img, svg { max-width: 100%; }
     a { color: inherit; }
-
+    button, input { font: inherit; }
+    button { cursor: pointer; }
     .container { width: min(100% - 2rem, var(--max)); margin-inline: auto; }
-    section { padding: 4rem 0; }
+    section { padding: 4.5rem 0; }
     .section--alt { background: var(--c-base-alt); }
-
     h1, h2, h3 { line-height: 1.2; color: var(--c-secondary); }
-    h2 { font-size: clamp(1.6rem, 4vw, 2.1rem); margin-bottom: 1rem; }
-    h3 { font-size: 1.1rem; margin-bottom: .4rem; }
-    p + p { margin-top: .9rem; }
-    .lead { color: var(--c-text-soft); max-width: 62ch; }
-    .tag {
-      display: inline-block; font-size: .75rem; font-weight: 600;
-      letter-spacing: .08em; text-transform: uppercase;
-      color: var(--c-accent-dark); margin-bottom: .5rem;
-    }
-
-    /* ===== HEADER ===== */
-    .header {
-      position: sticky; top: 0; z-index: 10;
-      background: var(--c-secondary); color: var(--c-white);
-    }
-    .header__inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-    .header__brand { display: flex; align-items: center; gap: .5rem; font-weight: 700; text-decoration: none; }
-    .header__brand i { color: var(--c-accent); }
-    .nav { display: flex; gap: 1.2rem; }
-    .nav a { text-decoration: none; font-size: .9rem; opacity: .9; }
+    h2 { font-size: clamp(1.65rem, 4vw, 2.25rem); margin-bottom: .9rem; letter-spacing: -.03em; }
+    h3 { font-size: 1.1rem; margin-bottom: .45rem; }
+    p + p { margin-top: .8rem; }
+    .tag { display: inline-block; font-size: .76rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--c-accent-dark); margin-bottom: .65rem; }
+    .lead { color: var(--c-text-soft); max-width: 68ch; font-size: 1.05rem; }
+    .muted { color: var(--c-text-soft); }
+    .header { position: sticky; top: 0; z-index: 50; background: var(--c-secondary); color: var(--c-white); box-shadow: 0 3px 16px rgba(7,63,81,.15); }
+    .header__inner { display: flex; align-items: center; justify-content: space-between; min-height: 68px; gap: 1rem; }
+    .brand { display: flex; align-items: center; gap: .65rem; color: white; text-decoration: none; font-weight: 700; }
+    .brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: rgba(108,192,74,.17); color: var(--c-accent); }
+    .nav { display: flex; align-items: center; gap: 1.15rem; }
+    .nav a { color: white; text-decoration: none; font-size: .9rem; opacity: .9; }
     .nav a:hover, .nav a:focus-visible { color: var(--c-accent); opacity: 1; }
-    @media (max-width: 720px) { .nav { display: none; } }
-
-    /* ===== HERO ===== */
-    .hero { background: var(--c-secondary); color: var(--c-white); padding: 5rem 0 6rem; }
-    .hero h1 { color: var(--c-white); font-size: clamp(2rem, 6vw, 3.2rem); margin-bottom: 1rem; }
-    .hero h1 span { color: var(--c-accent); }
-    .hero p { max-width: 56ch; opacity: .92; margin-bottom: 1.8rem; }
+    .menu-toggle { display: none; border: 1px solid rgba(255,255,255,.35); color: white; background: transparent; border-radius: 10px; padding: .5rem .65rem; }
+    .hero { position: relative; overflow: hidden; color: white; background: linear-gradient(120deg, var(--c-secondary-dark), var(--c-secondary)); padding: clamp(4rem, 8vw, 6.5rem) 0; }
+    .hero::after { content: ""; position: absolute; width: 390px; height: 390px; border: 1px solid rgba(255,255,255,.12); border-radius: 50%; right: -100px; top: -150px; box-shadow: 0 0 0 45px rgba(255,255,255,.035), 0 0 0 90px rgba(255,255,255,.025); pointer-events: none; }
+    .hero__grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 3rem; align-items: center; position: relative; z-index: 1; }
     .hero .tag { color: var(--c-accent); }
-
-    .btn {
-      display: inline-flex; align-items: center; gap: .5rem;
-      padding: .85rem 1.5rem; border-radius: 999px; border: 0;
-      background: var(--c-accent); color: var(--c-secondary-dark);
-      font: 600 1rem var(--font); text-decoration: none; cursor: pointer;
-      transition: background .2s, transform .2s;
+    .hero h1 { color: white; font-size: clamp(2.3rem, 6vw, 4.2rem); letter-spacing: -.045em; max-width: 13ch; margin-bottom: 1rem; }
+    .hero h1 span { color: var(--c-accent); }
+    .hero p { max-width: 59ch; color: rgba(255,255,255,.88); font-size: 1.08rem; margin-bottom: 1.5rem; }
+    .hero__actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; padding: .85rem 1.2rem; border-radius: 999px; border: 2px solid transparent; background: var(--c-accent); color: var(--c-secondary-dark); font-weight: 700; text-decoration: none; transition: .2s ease; }
+    .btn:hover { background: var(--c-accent-dark); color: white; transform: translateY(-2px); }
+    .btn--ghost { background: transparent; border-color: rgba(255,255,255,.5); color: white; }
+    .btn--ghost:hover { background: rgba(255,255,255,.1); border-color: white; }
+    .hero-panel { background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.2); border-radius: 22px; padding: 1.35rem; backdrop-filter: blur(8px); }
+    .panel-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,.18); }
+    .status { display: inline-flex; align-items: center; gap: .4rem; color: #d9f6cc; font-size: .78rem; font-weight: 700; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c-accent); box-shadow: 0 0 0 4px rgba(108,192,74,.16); }
+    .board { margin: 1.2rem 0; padding: 1rem; background: #082f3d; border-radius: 16px; text-align: center; }
+    .board svg { width: 100%; max-height: 155px; }
+    .board-caption { color: rgba(255,255,255,.72); font-size: .8rem; margin-top: .5rem; }
+    .panel-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+    .metric { background: rgba(255,255,255,.09); border-radius: 12px; padding: .8rem; }
+    .metric small { display: block; color: rgba(255,255,255,.7); font-size: .72rem; }
+    .metric strong { display: block; color: white; font-size: 1.25rem; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem; margin-bottom: 1.5rem; }
+    .section-head > div { max-width: 720px; }
+    .grid { display: grid; gap: 1rem; }
+    .grid--3 { grid-template-columns: repeat(3, 1fr); }
+    .grid--2 { grid-template-columns: repeat(2, 1fr); }
+    .card { background: white; border: 1px solid rgba(11,93,117,.08); border-radius: var(--radius); padding: 1.35rem; box-shadow: var(--shadow); height: 100%; }
+    .card__icon { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 13px; margin-bottom: 1rem; color: var(--c-secondary); background: var(--c-base-alt); }
+    .card p { color: var(--c-text-soft); font-size: .94rem; }
+    .callout { margin-top: 1.5rem; background: var(--c-secondary); color: white; border-radius: 18px; padding: 1.5rem 1.7rem; display: flex; align-items: center; gap: 1.2rem; }
+    .callout__number { color: var(--c-accent); font-size: clamp(2.2rem, 6vw, 3.5rem); font-weight: 700; line-height: 1; white-space: nowrap; }
+    .callout p { color: rgba(255,255,255,.9); }
+    .flow { list-style: none; display: grid; grid-template-columns: repeat(4,1fr); gap: .9rem; margin-top: 1.8rem; }
+    .flow li { background: white; border-radius: 14px; padding: 1.2rem; box-shadow: var(--shadow); border-top: 4px solid var(--c-accent); }
+    .flow b { display: block; color: var(--c-secondary); margin-bottom: .35rem; }
+    .flow span { color: var(--c-text-soft); font-size: .9rem; }
+    .step-number { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--c-secondary); color: white; font-weight: 700; margin-bottom: .8rem; }
+    .hardware { display: grid; grid-template-columns: .85fr 1.15fr; gap: 1.4rem; align-items: stretch; margin-top: 1.7rem; }
+    .hardware-visual { min-height: 280px; background: var(--c-secondary-dark); color: white; border-radius: 18px; display: grid; place-items: center; padding: 1.5rem; text-align: center; }
+    .hardware-visual svg { width: min(100%, 300px); }
+    .hardware-list { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+    .hardware-item { background: white; border-radius: 13px; padding: 1rem; box-shadow: var(--shadow); }
+    .hardware-item strong { display: block; color: var(--c-secondary); margin: .3rem 0; }
+    .hardware-item small { color: var(--c-text-soft); }
+    .demo { background: white; border-radius: 18px; padding: 1.5rem; box-shadow: var(--shadow); margin-top: 1.7rem; }
+    .demo__header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .demo__controls { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .demo-btn { border: 1px solid #c8dad5; background: var(--c-base); color: var(--c-secondary); padding: .65rem .9rem; border-radius: 10px; font-weight: 700; }
+    .demo-btn[aria-pressed="true"] { background: var(--c-secondary); color: white; border-color: var(--c-secondary); }
+    .demo-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .8rem; }
+    .sensor-readout { background: var(--c-base); border-radius: 13px; padding: 1rem; }
+    .sensor-readout small { color: var(--c-text-soft); display: block; }
+    .sensor-readout strong { color: var(--c-secondary); font-size: 1.45rem; display: block; }
+    .sensor-readout.alert { background: #fff4e9; outline: 1px solid #e6a45e; }
+    .sensor-readout.alert strong { color: #a64e13; }
+    .demo-message { display: flex; align-items: flex-start; gap: .7rem; margin-top: 1rem; padding: .9rem 1rem; border-radius: 12px; background: var(--c-base-alt); color: var(--c-secondary-dark); }
+    .demo-message.is-alert { background: #fff1e6; color: #87400e; }
+    .demo-note { font-size: .8rem; color: var(--c-text-soft); margin-top: .8rem; }
+    .swiper { margin-top: 1.6rem; padding: .2rem .1rem 2.7rem; }
+    .swiper-slide { height: auto; }
+    .swiper-pagination-bullet-active { background: var(--c-secondary) !important; }
+    .swiper-button-next, .swiper-button-prev { color: var(--c-secondary) !important; }
+    .impact { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; align-items: center; }
+    .impact-box { background: var(--c-secondary); color: white; border-radius: 18px; padding: 1.6rem; }
+    .impact-box h3 { color: white; }
+    .impact-box p { color: rgba(255,255,255,.86); }
+    .impact-points { list-style: none; display: grid; gap: .8rem; }
+    .impact-points li { display: flex; gap: .7rem; align-items: flex-start; }
+    .impact-points i { color: var(--c-accent-dark); flex: none; margin-top: .15rem; }
+    .closing { background: linear-gradient(120deg, var(--c-secondary-dark), var(--c-secondary)); color: white; text-align: center; padding: 3.5rem 1rem; }
+    .closing h2 { color: white; max-width: 18ch; margin: 0 auto .8rem; }
+    .closing p { max-width: 62ch; margin: 0 auto 1.3rem; color: rgba(255,255,255,.86); }
+    .footer { background: var(--c-secondary-dark); color: white; padding: 2rem 0; font-size: .9rem; }
+    .footer__grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 1.5rem; }
+    .footer h3 { color: var(--c-accent); font-size: 1rem; margin-bottom: .55rem; }
+    .footer p { color: rgba(255,255,255,.82); }
+    .footer a { color: white; }
+    :focus-visible { outline: 3px solid var(--c-accent-dark); outline-offset: 3px; }
+    @media (max-width: 800px) {
+      .hero__grid, .hardware, .impact { grid-template-columns: 1fr; }
+      .hero-panel { max-width: 520px; }
+      .flow { grid-template-columns: repeat(2,1fr); }
+      .footer__grid { grid-template-columns: 1fr 1fr; }
+      .nav { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 1rem; background: var(--c-secondary-dark); flex-direction: column; align-items: stretch; }
+      .nav.is-open { display: flex; }
+      .nav a { padding: .55rem .3rem; }
+      .menu-toggle { display: inline-flex; }
     }
-    .btn:hover { background: var(--c-accent-dark); color: var(--c-white); transform: translateY(-2px); }
-    .btn:focus-visible { outline: 3px solid var(--c-white); outline-offset: 3px; }
-
-    /* ===== CARDS ===== */
-    .grid { display: grid; gap: 1.2rem; margin-top: 2rem; }
-    .grid--3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-    .card {
-      background: var(--c-white); border-radius: var(--radius);
-      padding: 1.5rem; box-shadow: var(--shadow);
+    @media (max-width: 560px) {
+      section { padding: 3.2rem 0; }
+      .grid--3, .grid--2, .hardware-list, .demo-grid, .footer__grid { grid-template-columns: 1fr; }
+      .flow { grid-template-columns: 1fr; }
+      .callout { align-items: flex-start; flex-direction: column; }
+      .section-head { display: block; }
+      .demo { padding: 1rem; }
     }
-    .card__icon {
-      width: 48px; height: 48px; border-radius: 12px;
-      display: grid; place-items: center; margin-bottom: 1rem;
-      background: var(--c-base-alt); color: var(--c-secondary);
-    }
-    .card p { color: var(--c-text-soft); font-size: .95rem; }
-
-    /* ===== DESTAQUE 30% ===== */
-    .stat {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem;
-      background: var(--c-secondary); color: var(--c-white);
-      border-radius: var(--radius); padding: 2rem; margin-top: 2rem;
-    }
-    .stat__number { font-size: clamp(3rem, 10vw, 4.5rem); font-weight: 700; color: var(--c-accent); line-height: 1; }
-    .stat p { flex: 1 1 260px; opacity: .95; }
-
-    /* ===== COMO FUNCIONA ===== */
-    .flow { list-style: none; display: grid; gap: 1rem; margin-top: 2rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-    .flow li {
-      background: var(--c-white); border-radius: var(--radius); padding: 1.3rem;
-      border-top: 4px solid var(--c-accent); box-shadow: var(--shadow);
-    }
-    .flow strong { display: block; color: var(--c-secondary); margin-bottom: .3rem; }
-    .flow span { color: var(--c-text-soft); font-size: .92rem; }
-
-    /* ===== METODOLOGIA ===== */
-    .steps { list-style: none; counter-reset: step; margin-top: 2rem; display: grid; gap: 1rem; }
-    .steps li {
-      counter-increment: step; display: flex; gap: 1rem; align-items: flex-start;
-      background: var(--c-white); padding: 1.2rem; border-radius: var(--radius); box-shadow: var(--shadow);
-    }
-    .steps li::before {
-      content: counter(step); flex: none; width: 36px; height: 36px; border-radius: 50%;
-      display: grid; place-items: center; font-weight: 700;
-      background: var(--c-secondary); color: var(--c-white);
-    }
-
-    /* ===== SIMULADOR ===== */
-    .sim { background: var(--c-white); border-radius: var(--radius); padding: 1.8rem; box-shadow: var(--shadow); margin-top: 2rem; }
-    .sim label { display: block; font-weight: 600; margin-bottom: .6rem; }
-    .sim input[type="range"] { width: 100%; accent-color: var(--c-accent-dark); }
-    .sim__value { font-weight: 700; color: var(--c-secondary); }
-    .sim__result {
-      margin-top: 1.5rem; padding: 1.2rem; border-radius: 12px;
-      background: var(--c-base-alt); display: flex; flex-wrap: wrap; gap: 1.5rem;
-    }
-    .sim__result div { flex: 1 1 160px; }
-    .sim__result small { display: block; color: var(--c-text-soft); }
-    .sim__result strong { font-size: 1.6rem; color: var(--c-secondary); }
-    .sim__result .is-saving strong { color: var(--c-accent-dark); }
-    .note { font-size: .82rem; color: var(--c-text-soft); margin-top: 1rem; }
-
-    /* ===== REFERÊNCIAS ===== */
-    .refs { list-style: none; display: grid; gap: .8rem; margin-top: 1.2rem; font-size: .9rem; color: var(--c-text-soft); }
-    .refs a { color: var(--c-secondary); word-break: break-all; }
-
-    /* ===== FOOTER ===== */
-    .footer { background: var(--c-secondary-dark); color: var(--c-white); padding: 2.5rem 0; font-size: .92rem; }
-    .footer h3 { color: var(--c-accent); }
-    .footer__grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-    .footer p { opacity: .9; }
-
-    /* ===== ANIMAÇÃO DE ENTRADA ===== */
-    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .5s, transform .5s; }
-    .reveal.is-visible { opacity: 1; transform: none; }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .reveal { opacity: 1; transform: none; transition: none; }
-      .btn { transition: none; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
-
 <body>
   <header class="header">
     <div class="container header__inner">
-      <a href="#inicio" class="header__brand"><i data-lucide="droplets"></i> Escola Sustentável</a>
-      <nav class="nav" aria-label="Navegação principal">
-        <a href="#introducao">Introdução</a>
-        <a href="#objetivo">Objetivo</a>
-        <a href="#metodologia">Metodologia</a>
-        <a href="#resultados">Resultados</a>
-        <a href="#referencias">Referências</a>
+      <a class="brand" href="#inicio" aria-label="Projeto Escola Sustentável - início">
+        <span class="brand-mark"><i data-feather="droplet" aria-hidden="true"></i></span>
+        <span>Escola Sustentável</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
+        <i data-feather="menu" aria-hidden="true"></i>
+      </button>
+      <nav class="nav" id="menu-principal" aria-label="Navegação principal">
+        <a href="#problema">O problema</a>
+        <a href="#solucao">A solução</a>
+        <a href="#tecnologia">Tecnologia</a>
+        <a href="#demonstracao">Demonstração</a>
+        <a href="#impacto">Impacto</a>
       </nav>
     </div>
   </header>
 
   <main id="inicio">
-    <!-- HERO -->
     <section class="hero">
-      <div class="container">
-        <span class="tag">Projeto Escola Sustentável</span>
-        <h1>Cada gota <span>conta</span>.</h1>
-        <p>Sensores de vazamento e alertas em tempo real ajudam a escola a reduzir o desperdício de água, com protagonismo dos estudantes.</p>
-        <a class="btn" href="#objetivo"><i data-lucide="arrow-down"></i> Conheça o projeto</a>
+      <div class="container hero__grid">
+        <div data-aos="fade-up">
+          <span class="tag">Tecnologia que cuida dos recursos da escola</span>
+          <h1>Vazamento não avisa. <span>A tecnologia pode.</span></h1>
+          <p>Imagine descobrir um vazamento antes que ele vire uma conta alta. O Escola Sustentável propõe monitorar pontos estratégicos da escola e enviar alertas para a equipe responsável agir mais rápido.</p>
+          <div class="hero__actions">
+            <a class="btn" href="#demonstracao"><i data-feather="activity" aria-hidden="true"></i> Ver demonstração</a>
+            <a class="btn btn--ghost" href="#solucao">Entender a ideia</a>
+          </div>
+        </div>
+        <aside class="hero-panel" aria-label="Prévia ilustrativa do painel de monitoramento" data-aos="fade-left">
+          <div class="panel-top">
+            <strong>Painel de monitoramento</strong>
+            <span class="status"><span class="status-dot"></span> Prévia ilustrativa</span>
+          </div>
+          <div class="board">
+            <svg viewBox="0 0 320 170" role="img" aria-label="Ilustração de uma placa ESP32 conectada a sensores">
+              <rect x="52" y="25" width="216" height="118" rx="13" fill="#16718a" stroke="#8dd5e0" stroke-width="2"/>
+              <rect x="111" y="52" width="98" height="64" rx="7" fill="#073f51" stroke="#6cc04a" stroke-width="2"/>
+              <text x="160" y="78" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">ESP32-S3</text>
+              <text x="160" y="96" text-anchor="middle" fill="#bce8d0" font-size="9">CONTROLADOR</text>
+              <g fill="#d6e8e7"><rect x="66" y="40" width="8" height="16" rx="2"/><rect x="66" y="65" width="8" height="16" rx="2"/><rect x="66" y="90" width="8" height="16" rx="2"/><rect x="246" y="40" width="8" height="16" rx="2"/><rect x="246" y="65" width="8" height="16" rx="2"/><rect x="246" y="90" width="8" height="16" rx="2"/></g>
+              <path d="M111 84 H80 V125 H36" stroke="#6cc04a" stroke-width="3" fill="none"/><path d="M209 84 H240 V125 H284" stroke="#6cc04a" stroke-width="3" fill="none"/>
+              <circle cx="27" cy="125" r="10" fill="#6cc04a"/><circle cx="293" cy="125" r="10" fill="#6cc04a"/>
+              <text x="27" y="151" text-anchor="middle" fill="#fff" font-size="9">Sensor</text><text x="293" y="151" text-anchor="middle" fill="#fff" font-size="9">Alerta</text>
+            </svg>
+            <p class="board-caption">Placa controladora + sensores + comunicação</p>
+          </div>
+          <div class="panel-metrics">
+            <div class="metric"><small>Pontos monitorados</small><strong>Em estudo</strong></div>
+            <div class="metric"><small>Resposta esperada</small><strong>Mais rápida</strong></div>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <!-- INTRODUÇÃO -->
-    <section id="introducao">
-      <div class="container reveal">
-        <span class="tag">Introdução</span>
-        <h2>Sustentabilidade na prática</h2>
-        <p class="lead">A gestão de impactos socioambientais busca equilibrar o desenvolvimento econômico e social com a conservação dos recursos naturais. A sustentabilidade exige mais do que teoria: pede participação ativa e protagonismo estudantil.</p>
-        <p class="lead">O projeto estimula os alunos a colocarem em prática o que aprendem em sala de aula na construção de uma sociedade ambientalmente mais justa.</p>
-
-        <div class="stat">
-          <span class="stat__number">até 30%</span>
-          <p>de economia estimada no consumo total de água, reduzindo o desperdício de milhares de litros por ano.</p>
+    <section id="problema">
+      <div class="container" data-aos="fade-up">
+        <div class="section-head">
+          <div>
+            <span class="tag">01 · O cenário</span>
+            <h2>O desperdício pode estar escondido bem debaixo do nosso nariz</h2>
+            <p class="lead">Uma torneira pingando, uma descarga com defeito ou um cano com vazamento podem passar despercebidos. Quando alguém nota, a água já foi embora — e o prejuízo também pode ter chegado.</p>
+          </div>
         </div>
-
         <div class="grid grid--3">
           <article class="card">
-            <div class="card__icon"><i data-lucide="waves"></i></div>
-            <h3>Menos risco de crise hídrica</h3>
-            <p>Reduz o risco de crises hídricas e de desabastecimento de água.</p>
+            <div class="card__icon"><i data-feather="eye-off" aria-hidden="true"></i></div>
+            <h3>Difícil perceber</h3>
+            <p>Nem todo vazamento aparece em um lugar visível. Alguns acontecem em áreas pouco movimentadas ou fora do horário de aula.</p>
           </article>
           <article class="card">
-            <div class="card__icon"><i data-lucide="zap"></i></div>
-            <h3>Economia de energia</h3>
-            <p>Menos água tratada e bombeada significa menos energia elétrica e produtos químicos.</p>
+            <div class="card__icon"><i data-feather="clock" aria-hidden="true"></i></div>
+            <h3>O tempo conta</h3>
+            <p>Quanto mais demora para identificar o problema, maior pode ser o volume de água desperdiçado.</p>
           </article>
           <article class="card">
-            <div class="card__icon"><i data-lucide="leaf"></i></div>
-            <h3>Proteção ambiental</h3>
-            <p>Ajuda a proteger rios, lagos e aquíferos.</p>
+            <div class="card__icon"><i data-feather="trending-up" aria-hidden="true"></i></div>
+            <h3>Impacto no orçamento</h3>
+            <p>Água desperdiçada também significa recurso financeiro que poderia ser usado em outras necessidades da escola.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- OBJETIVO -->
-    <section id="objetivo" class="section--alt">
-      <div class="container reveal">
-        <span class="tag">Objetivo</span>
-        <h2>Monitorar a água da escola</h2>
-        <p class="lead">Construir e implementar um sistema de monitoramento hídrico com sensores de vazamento distribuídos em pontos estratégicos da escola, conectado a um aplicativo de celular que emite alertas em tempo real para os gestores.</p>
-
+    <section id="solucao" class="section--alt">
+      <div class="container" data-aos="fade-up">
+        <span class="tag">02 · A proposta</span>
+        <h2>Em vez de só descobrir depois, vamos acompanhar enquanto acontece</h2>
+        <p class="lead">A proposta é instalar sensores em locais estratégicos. Eles enviam informações para uma unidade central, que identifica situações fora do padrão e pode avisar os responsáveis.</p>
         <ol class="flow">
-          <li><strong>1. Sensores</strong><span>Instalados em pontos estratégicos da escola.</span></li>
-          <li><strong>2. Detecção</strong><span>O sistema identifica o vazamento.</span></li>
-          <li><strong>3. Aplicativo</strong><span>Os dados chegam ao celular.</span></li>
-          <li><strong>4. Alerta</strong><span>Os gestores são avisados em tempo real.</span></li>
+          <li><span class="step-number">1</span><b>O sensor percebe</b><span>Identifica água em local indevido ou uma condição que merece atenção.</span></li>
+          <li><span class="step-number">2</span><b>A placa processa</b><span>O ESP32-S3 recebe a leitura e verifica se ela ultrapassa o limite configurado.</span></li>
+          <li><span class="step-number">3</span><b>O alerta é enviado</b><span>Com conexão disponível, a informação pode chegar a um painel ou celular.</span></li>
+          <li><span class="step-number">4</span><b>A equipe age</b><span>O responsável confere o local e toma a providência necessária.</span></li>
         </ol>
-      </div>
-    </section>
-
-    <!-- METODOLOGIA -->
-    <section id="metodologia">
-      <div class="container reveal">
-        <span class="tag">Metodologia</span>
-        <h2>Como o projeto é desenvolvido</h2>
-        <ol class="steps">
-          <li>Análise de referências bibliográficas.</li>
-          <li>Levantamento e coleta de dados.</li>
-          <li>Desenvolvimento do protótipo de baixo custo, com a definição dos parâmetros hidráulicos.</li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- RESULTADOS -->
-    <section id="resultados" class="section--alt">
-      <div class="container reveal">
-        <span class="tag">Resultados e discussões</span>
-        <h2>Simule a economia</h2>
-        <p class="lead">Mova o controle para ver o efeito da estimativa de até 30% de economia sobre um consumo mensal.</p>
-
-        <div class="sim">
-          <label for="consumo">Consumo mensal: <span class="sim__value" id="consumoValor"></span></label>
-          <input type="range" id="consumo" min="10000" max="500000" step="5000" value="100000">
-
-          <div class="sim__result" aria-live="polite">
-            <div class="is-saving"><small>Economia estimada por mês</small><strong id="economiaMes"></strong></div>
-            <div class="is-saving"><small>Economia estimada por ano</small><strong id="economiaAno"></strong></div>
-          </div>
-          <p class="note">Simulação educativa com base na estimativa máxima de 30% apresentada no projeto. Não representa medição real.</p>
+        <div class="callout">
+          <div class="callout__number">A ideia</div>
+          <p>É simples: detectar mais cedo para agir mais rápido. Não é sobre colocar tecnologia por colocar — é usar informação para evitar desperdício.</p>
         </div>
       </div>
     </section>
 
-    <!-- CONCLUSÃO -->
-    <section id="conclusao">
-      <div class="container reveal">
-        <span class="tag">Conclusão / Considerações finais</span>
-        <h2>Protagonismo que faz diferença</h2>
-        <p class="lead">O projeto busca estratégias para amenizar o desperdício de recursos hídricos e, ao mesmo tempo, estimula o protagonismo estudantil na busca por soluções criativas no gerenciamento dos recursos naturais.</p>
+    <section id="tecnologia">
+      <div class="container" data-aos="fade-up">
+        <span class="tag">03 · Por dentro do protótipo</span>
+        <h2>Um ESP32-S3 como cérebro do sistema</h2>
+        <p class="lead">O ESP32-S3 é uma placa programável que pode receber dados de sensores e se comunicar por Wi-Fi ou Bluetooth. A combinação exata de componentes depende dos testes e da montagem do protótipo.</p>
+        <div class="hardware">
+          <div class="hardware-visual">
+            <div>
+              <svg viewBox="0 0 300 190" role="img" aria-label="Desenho esquemático de uma placa ESP32-S3">
+                <rect x="44" y="25" width="212" height="138" rx="16" fill="#0b5d75" stroke="#a9d9d0" stroke-width="3"/>
+                <rect x="111" y="58" width="78" height="72" rx="8" fill="#073f51" stroke="#6cc04a" stroke-width="3"/>
+                <text x="150" y="88" text-anchor="middle" fill="white" font-size="13" font-weight="bold">ESP32</text>
+                <text x="150" y="105" text-anchor="middle" fill="#b8e7cf" font-size="11">S3</text>
+                <g fill="#d9e9e6"><rect x="55" y="40" width="9" height="13"/><rect x="55" y="62" width="9" height="13"/><rect x="55" y="84" width="9" height="13"/><rect x="55" y="106" width="9" height="13"/><rect x="236" y="40" width="9" height="13"/><rect x="236" y="62" width="9" height="13"/><rect x="236" y="84" width="9" height="13"/><rect x="236" y="106" width="9" height="13"/></g>
+                <path d="M150 25 V8 M44 95 H20 M256 95 H280" stroke="#6cc04a" stroke-width="3"/>
+                <circle cx="150" cy="7" r="5" fill="#6cc04a"/><circle cx="18" cy="95" r="5" fill="#6cc04a"/><circle cx="282" cy="95" r="5" fill="#6cc04a"/>
+              </svg>
+              <h3 style="color:white">ESP32-S3</h3>
+              <p style="font-size:.86rem;color:rgba(255,255,255,.8)">Unidade de leitura, processamento e comunicação</p>
+            </div>
+          </div>
+          <div class="hardware-list">
+            <article class="hardware-item"><i data-feather="droplet" aria-hidden="true"></i><strong>Sensor de presença de água</strong><small>Pode indicar água em pontos onde não deveria haver acúmulo.</small></article>
+            <article class="hardware-item"><i data-feather="activity" aria-hidden="true"></i><strong>Sensor de fluxo</strong><small>Ajuda a acompanhar a passagem de água em uma tubulação.</small></article>
+            <article class="hardware-item"><i data-feather="wifi" aria-hidden="true"></i><strong>Conectividade</strong><small>Permite transmitir leituras para um painel quando a rede estiver disponível.</small></article>
+            <article class="hardware-item"><i data-feather="bell" aria-hidden="true"></i><strong>Alerta</strong><small>Pode sinalizar uma ocorrência no painel ou em um dispositivo autorizado.</small></article>
+          </div>
+        </div>
+        <p class="demo-note">Atenção: os componentes acima são uma referência didática de arquitetura. A escolha dos sensores, a instalação hidráulica e a calibração precisam ser validadas nos testes do projeto.</p>
       </div>
     </section>
 
-    <!-- REFERÊNCIAS -->
-    <section id="referencias" class="section--alt">
-      <div class="container reveal">
-        <span class="tag">Referências</span>
-        <h2>Fontes consultadas</h2>
-        <ul class="refs">
-          <li>BAHIA. Secretaria da Educação. <em>Edital de Concurso Público nº 11/2026</em>. Disponível em: <a href="https://www.ba.gov.br/educacao/" target="_blank" rel="noopener">https://www.ba.gov.br/educacao/</a>. Acesso em: 4 dez. 2026.</li>
-          <li>BRASIL. Departamento Nacional de Obras contra as Secas. <em>Consumo consciente de água é base para um futuro sustentável</em>. 2023. Disponível em: <a href="https://www.gov.br/dnocs/pt-br/assuntos/noticias/consumo-consciente-da-agua-e-base-para-um-futuro-sustentavel" target="_blank" rel="noopener">gov.br/dnocs</a>. Acesso em: 4 dez. 2026.</li>
-        </ul>
+    <section id="demonstracao" class="section--alt">
+      <div class="container" data-aos="fade-up">
+        <span class="tag">04 · Experimente no estande</span>
+        <h2>Faça um teste: e se o sensor encontrar um vazamento?</h2>
+        <p class="lead">Use os botões para simular duas situações. A demonstração é interativa e ajuda a visualizar como o sistema poderia reagir — não está conectada a sensores físicos.</p>
+        <div class="demo">
+          <div class="demo__header">
+            <div>
+              <h3>Painel demonstrativo</h3>
+              <p class="muted" style="font-size:.86rem">Estado simulado dos sensores</p>
+            </div>
+            <div class="demo__controls" role="group" aria-label="Selecionar situação simulada">
+              <button class="demo-btn" type="button" data-mode="normal" aria-pressed="true">Situação normal</button>
+              <button class="demo-btn" type="button" data-mode="alerta" aria-pressed="false">Simular vazamento</button>
+            </div>
+          </div>
+          <div class="demo-grid" aria-live="polite">
+            <div class="sensor-readout" id="sensor-agua"><small>Presença de água</small><strong id="agua-valor">Não detectada</strong></div>
+            <div class="sensor-readout" id="sensor-fluxo"><small>Fluxo monitorado</small><strong id="fluxo-valor">Dentro do padrão</strong></div>
+            <div class="sensor-readout" id="sensor-sistema"><small>Estado do sistema</small><strong id="sistema-valor">Monitorando</strong></div>
+          </div>
+          <div class="demo-message" id="demo-message" role="status">
+            <i data-feather="check-circle" aria-hidden="true"></i>
+            <p id="mensagem-texto">Tudo certo na simulação. O sistema continua acompanhando as leituras.</p>
+          </div>
+          <p class="demo-note">Valores e estados ilustrativos. Em uma instalação real, limites e respostas seriam definidos após testes e calibração.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="impacto">
+      <div class="container" data-aos="fade-up">
+        <span class="tag">05 · O que queremos alcançar</span>
+        <h2>Mais informação para tomar decisões melhores</h2>
+        <div class="impact">
+          <div class="impact-box">
+            <h3>Não é só sobre água. É sobre gestão.</h3>
+            <p>Quando a escola acompanha o que acontece, consegue identificar pontos de atenção, priorizar manutenção e conversar sobre consumo com base em informações — não apenas em suposições.</p>
+          </div>
+          <ul class="impact-points">
+            <li><i data-feather="check-circle" aria-hidden="true"></i><span><strong>Prevenção:</strong> buscar sinais de problemas antes que se agravem.</span></li>
+            <li><i data-feather="check-circle" aria-hidden="true"></i><span><strong>Agilidade:</strong> facilitar a comunicação de ocorrências à equipe responsável.</span></li>
+            <li><i data-feather="check-circle" aria-hidden="true"></i><span><strong>Consciência:</strong> aproximar tecnologia, sustentabilidade e participação dos estudantes.</span></li>
+            <li><i data-feather="check-circle" aria-hidden="true"></i><span><strong>Planejamento:</strong> construir um histórico de leituras para orientar melhorias futuras.</span></li>
+          </ul>
+        </div>
+        <div class="swiper" aria-label="Benefícios esperados do projeto">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide"><article class="card"><div class="card__icon"><i data-feather="shield-check" aria-hidden="true"></i></div><h3>Menos desperdício</h3><p>Identificar ocorrências com mais rapidez pode ajudar a evitar que a água continue sendo perdida.</p></article></div>
+            <div class="swiper-slide"><article class="card"><div class="card__icon"><i data-feather="clipboard" aria-hidden="true"></i></div><h3>Dados organizados</h3><p>Um histórico de leituras pode apoiar a análise do consumo e a manutenção preventiva.</p></article></div>
+            <div class="swiper-slide"><article class="card"><div class="card__icon"><i data-feather="users" aria-hidden="true"></i></div><h3>Aprendizagem prática</h3><p>Os estudantes participam da criação de uma solução para um desafio próximo da realidade.</p></article></div>
+          </div>
+          <div class="swiper-pagination"></div>
+          <div class="swiper-button-prev" aria-label="Benefício anterior"></div>
+          <div class="swiper-button-next" aria-label="Próximo benefício"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="container" data-aos="zoom-in">
+        <span class="tag">Escola Sustentável</span>
+        <h2>Pequenas ações. Grandes mudanças no jeito de cuidar.</h2>
+        <p>A proposta é transformar um problema cotidiano em oportunidade de inovação, aprendizagem e cuidado com um recurso que é de todos.</p>
+        <a class="btn" href="#inicio"><i data-feather="arrow-up" aria-hidden="true"></i> Voltar ao início</a>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="container footer__grid">
+      <div>
+        <h3>Projeto Escola Sustentável</h3>
+        <p>Monitoramento hídrico e prevenção de desperdícios com tecnologia acessível.</p>
+      </div>
       <div>
         <h3>Equipe</h3>
         <p>Jonathan Pereira Santos, Lorrane Figueiredo Farias e Maicon Santos</p>
@@ -318,41 +383,92 @@
     </div>
   </footer>
 
+  <!-- Bibliotecas adicionadas no fim do body para manter o head original. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://unpkg.com/feather-icons"></script>
   <script>
     'use strict';
 
-    // Ícones (Lucide via CDN)
-    lucide.createIcons();
+    // Feather Icons: os ícones são substituídos por SVGs acessíveis.
+    if (window.feather) feather.replace();
 
-    // --- Simulador de economia ---
-    const ECONOMIA_MAXIMA = 0.30; // estimativa do projeto
-    const fmtLitros = (n) => `${Math.round(n).toLocaleString('pt-BR')} L`;
+    // AOS: animações discretas ao entrar na área visível.
+    if (window.AOS) {
+      AOS.init({
+        duration: 650,
+        once: true,
+        offset: 55,
+        disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      });
+    }
 
-    const slider = document.getElementById('consumo');
-    const elConsumo = document.getElementById('consumoValor');
-    const elMes = document.getElementById('economiaMes');
-    const elAno = document.getElementById('economiaAno');
-
-    const atualizar = () => {
-      const consumo = Number(slider.value);
-      const mes = consumo * ECONOMIA_MAXIMA;
-      elConsumo.textContent = fmtLitros(consumo);
-      elMes.textContent = fmtLitros(mes);
-      elAno.textContent = fmtLitros(mes * 12);
-    };
-    slider.addEventListener('input', atualizar);
-    atualizar();
-
-    // --- Animação de entrada ao rolar ---
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add('is-visible');
-          observer.unobserve(e.target);
+    // Swiper: carrossel de benefícios.
+    if (window.Swiper) {
+      new Swiper('.swiper', {
+        slidesPerView: 1,
+        spaceBetween: 14,
+        loop: false,
+        pagination: { el: '.swiper-pagination', clickable: true },
+        navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+        breakpoints: {
+          640: { slidesPerView: 2 },
+          900: { slidesPerView: 3 }
         }
       });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    }
+
+    // Menu responsivo.
+    const menuButton = document.querySelector('.menu-toggle');
+    const menu = document.querySelector('#menu-principal');
+    menuButton.addEventListener('click', () => {
+      const opened = menu.classList.toggle('is-open');
+      menuButton.setAttribute('aria-expanded', String(opened));
+      menuButton.setAttribute('aria-label', opened ? 'Fechar menu' : 'Abrir menu');
+      menuButton.innerHTML = opened
+        ? '<i data-feather="x" aria-hidden="true"></i>'
+        : '<i data-feather="menu" aria-hidden="true"></i>';
+      if (window.feather) feather.replace();
+    });
+    menu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        menu.classList.remove('is-open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'Abrir menu');
+        menuButton.innerHTML = '<i data-feather="menu" aria-hidden="true"></i>';
+        if (window.feather) feather.replace();
+      });
+    });
+
+    // Demonstração de estados: não representa leitura de hardware real.
+    const botoes = document.querySelectorAll('[data-mode]');
+    const agua = document.querySelector('#agua-valor');
+    const fluxo = document.querySelector('#fluxo-valor');
+    const sistema = document.querySelector('#sistema-valor');
+    const mensagem = document.querySelector('#mensagem-texto');
+    const caixaMensagem = document.querySelector('#demo-message');
+    const sensorAgua = document.querySelector('#sensor-agua');
+    const sensorFluxo = document.querySelector('#sensor-fluxo');
+    const sensorSistema = document.querySelector('#sensor-sistema');
+
+    function atualizarDemonstracao(modo) {
+      const alerta = modo === 'alerta';
+      agua.textContent = alerta ? 'Detectada' : 'Não detectada';
+      fluxo.textContent = alerta ? 'Fora do padrão' : 'Dentro do padrão';
+      sistema.textContent = alerta ? 'Atenção necessária' : 'Monitorando';
+      mensagem.textContent = alerta
+        ? 'Possível vazamento identificado na simulação. A equipe responsável deve verificar o ponto indicado.'
+        : 'Tudo certo na simulação. O sistema continua acompanhando as leituras.';
+      caixaMensagem.classList.toggle('is-alert', alerta);
+      sensorAgua.classList.toggle('alert', alerta);
+      sensorFluxo.classList.toggle('alert', alerta);
+      sensorSistema.classList.toggle('alert', alerta);
+      caixaMensagem.querySelector('i').setAttribute('data-feather', alerta ? 'alert-triangle' : 'check-circle');
+      botoes.forEach(botao => botao.setAttribute('aria-pressed', String(botao.dataset.mode === modo)));
+      if (window.feather) feather.replace();
+    }
+    botoes.forEach(botao => botao.addEventListener('click', () => atualizarDemonstracao(botao.dataset.mode)));
   </script>
 </body>
 </html>
